@@ -1,5 +1,11 @@
 # QuickCart Enterprise — Medium-Large Microservices Learning Project
 
+- test redis, apache-kafka, spring-security, simple micoservices architecture
+- run docker containers for redis, apache-kafka, zookeeper, eureka-server (which is not required in kubernetes pods deployement), mysql (rememmber to add envirnent)
+- then build docker images and containerize all the microservices and deploy using docker locally
+- next step is to deploy all the docker containers (including react build) and hosting them under kubernetes cluster. expose network etc
+- using ci/cd jenkins/github action, test, build, deploy docker image. as of now no aws as i have no free tier left
+
 This workspace is designed for learning and future extension. It contains:
 
 - `customer-ui` — React + Vite customer shopping app
