@@ -1,0 +1,58 @@
+services:
+  # Service registry. Backends register here and the gateway resolves service names from it.
+  eureka-server:
+    build: ./services/eureka-server
+    ports: ["8761:8761"]
+    environment:
+      SERVER_PORT: 8761
+    
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports: ["3307:3306"]
+    volumes: ["mysql-data:/var/lib/mysql"]
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+    volumes: ["redis-data:/data"]
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+    ports: ["2181:2181"]
+    volumes: ["zookeeper-data:/var/lib/zookeeper/data"]
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    depends_on: [zookeeper]
+    ports: ["9092:9092"]
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    volumes: ["kafka-data:/var/lib/kafka/data"]
+# Enable services after building jars.
+# auth-service:
+#   build: ./services/auth-service
+#   environment: { MYSQL_HOST: mysql, REDIS_HOST: redis, KAFKA_BOOTSTRAP: kafka:9092, EUREKA_SERVER_URL: http://eureka-server:8761/eureka/, JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026 }
+#   depends_on: [eureka-server, mysql, redis]
+#   ports: ["8081:8080"]
+# gateway-service:
+#   build: ./services/gateway-service
+#   depends_on: [auth-service, redis]
+#   environment:
+#     MYSQL_HOST: mysql
+#     REDIS_HOST: redis
+#     KAFKA_BOOTSTRAP: kafka:9092
+#     JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+#     PAYLOAD_ENCRYPTION_KEY: quickcart-enterprise-payload-encryption-key-v1-2026
+#     EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+#   # The former AUTH_SERVICE_URL fixed proxy target is no longer required.
+#   # It remains commented in services/gateway-service/application.yml for fallback use.
+#   ports: ["8080:8080"]
+volumes:
+  mysql-data:
+  redis-data:
+  zookeeper-data:
+  kafka-data:

@@ -1,0 +1,61 @@
+server:
+  port: ${SERVER_PORT:8090}
+spring:
+  application:
+    name: gateway-service
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:3307/gateway_db?createDatabaseIfNotExist=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+security:
+  jwt:
+    secret: ${JWT_SECRET:quickcart-enterprise-jwt-signing-key-v1-2026}
+  payload-encryption:
+    key: ${PAYLOAD_ENCRYPTION_KEY:quickcart-enterprise-payload-encryption-key-v1-2026}
+gateway:
+  routes:
+    # STUDY NOTE - gateway routing:
+    # ProxyController reads these keys from /api/{service}/**. Example:
+    # /api/catalog/products uses the catalog route and becomes
+    # http://catalog-service/api/catalog/products through the load-balanced
+    # RestTemplate.
+    # Active routes use Eureka's registered service names. The load-balanced
+    # RestTemplate resolves these names to a healthy service instance.
+    auth: http://auth-service
+    users: http://user-service
+    catalog: http://catalog-service
+    orders: http://order-service
+    inventory: http://inventory-service
+    payments: http://payment-service
+    notifications: http://notification-service
+    delivery: http://delivery-service
+    analytics: http://analytics-service
+    audit: http://audit-service
+
+    # Previous fixed-address proxy routing (kept as a documented fallback).
+    # Use only if Eureka is intentionally disabled; uncomment these and comment
+    # the matching service-name route above.
+    # auth: ${AUTH_SERVICE_URL:http://localhost:8091}
+    # users: ${USER_SERVICE_URL:http://localhost:8092}
+    # catalog: ${CATALOG_SERVICE_URL:http://localhost:8093}
+    # orders: ${ORDER_SERVICE_URL:http://localhost:8094}
+    # inventory: ${INVENTORY_SERVICE_URL:http://localhost:8095}
+    # payments: ${PAYMENT_SERVICE_URL:http://localhost:8096}
+    # notifications: ${NOTIFICATION_SERVICE_URL:http://localhost:8097}
+    # delivery: ${DELIVERY_SERVICE_URL:http://localhost:8098}
+    # analytics: ${ANALYTICS_SERVICE_URL:http://localhost:8099}
+    # audit: ${AUDIT_SERVICE_URL:http://localhost:9000}
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
