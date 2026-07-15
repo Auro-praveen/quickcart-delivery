@@ -37,7 +37,7 @@ public class SecurityConfig {
       .logout(logout -> logout.disable())
       .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
       .authorizeHttpRequests(auth -> auth
-        .requestMatchers("/actuator/**", "/api/health", "/api/auth/health", "/api/gateway/health", "/api/auth/login", "/api/auth/register", "/api/auth/refresh", "/api/crypto/**").permitAll()
+        .requestMatchers("/actuator/**", "/api/health", "/api/auth/health", "/api/auth/user", "/api/gateway/health", "/api/auth/login", "/api/auth/register", "/api/auth/refresh", "/api/crypto/**").permitAll()
         .requestMatchers("/api/users/customers/**").hasAnyRole("ADMIN", "CUSTOMER")
         .requestMatchers("/api/auth/users/**", "/api/gateway/audit/**", "/api/users/**", "/api/audit/**", "/api/events/**", "/api/redis/**").hasRole("ADMIN")
         .requestMatchers("/api/catalog/**").hasAnyRole("ADMIN", "STORE_MANAGER", "CUSTOMER")

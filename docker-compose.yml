@@ -1,5 +1,14 @@
 services:
   # Service registry. Backends register here and the gateway resolves service names from it.
+  # here we dont haave network defined, so the services will be able to reach each other via localhost and the exposed ports.
+
+  # network:
+  #   name: quickcart-network
+  #   driver: bridge
+  #   external: false
+
+  # docker compose -f file-name up -d --> is the command to run the docker compose the file is different from docker-compose.yml, so we need to specify the file name using -f option, and -d is for detached mode, so that the terminal is not blocked by the logs of the services.
+  # and we have devided the docker compose into two files, one for infrastructure and one for services, so that we can run the infrastructure first and then the services, and also we can run the services without the infrastructure if we want to run the services in a different environment, e.g. production, where we have the infrastructure already running.
   eureka-server:
     build: ./services/eureka-server
     ports: ["8761:8761"]
@@ -34,153 +43,153 @@ services:
     volumes: ["kafka-data:/var/lib/kafka/data"]
 
 
-  gateway-service:
-    build: ./services/gateway-service
-    ports: ["8090:8090"]
-    environment:
-      SERVER_PORT: 8090
-      MYSQL_HOST: localhost
-      MYSQL_USER: root
-      MYSQL_PASSWORD: root
-      KAFKA_BOOTSTRAP: localhost:9092
-      REDIS_HOST: localhost
-      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
-      PAYLOAD_ENCRYPTION_KEY: quickcart-enterprise-payload-encryption-key-v1-2026
-      EUREKA_SERVER_URL: http://localhost:8761/eureka/
+  # gateway-service:
+  #   build: ./services/gateway-service
+  #   ports: ["8090:8090"]
+  #   environment:
+  #     SERVER_PORT: 8090
+  #     MYSQL_HOST: localhost
+  #     MYSQL_USER: root
+  #     MYSQL_PASSWORD: root
+  #     KAFKA_BOOTSTRAP: localhost:9092
+  #     REDIS_HOST: localhost
+  #     JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+  #     PAYLOAD_ENCRYPTION_KEY: quickcart-enterprise-payload-encryption-key-v1-2026
+  #     EUREKA_SERVER_URL: http://localhost:8761/eureka/
 
 
-  auth-service:
-    build: ./services/auth-service
-    ports: ["8091:8091"]
-    environment:
-      SERVER_PORT: 8091
-      MYSQL_HOST: localhost
-      MYSQL_USER: root
-      MYSQL_PASSWORD: root
-      KAFKA_BOOTSTRAP: localhost:9092
-      REDIS_HOST: localhost
-      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
-      JWT_ACCESS_TOKEN_MINUTES: 15
-      EUREKA_SERVER_URL: http://localhost:8761/eureka/
+  # auth-service:
+  #   build: ./services/auth-service
+  #   ports: ["8091:8091"]
+  #   environment:
+  #     SERVER_PORT: 8091
+  #     MYSQL_HOST: localhost
+  #     MYSQL_USER: root
+  #     MYSQL_PASSWORD: root
+  #     KAFKA_BOOTSTRAP: localhost:9092
+  #     REDIS_HOST: localhost
+  #     JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+  #     JWT_ACCESS_TOKEN_MINUTES: 15
+  #     EUREKA_SERVER_URL: http://localhost:8761/eureka/
 
 
-  analytics-service:
-    build: ./services/analytics-service
-    ports: ["8099:8099"]
-    environment:
-      SERVER_PORT: 8099
-      MYSQL_HOST: localhost
-      MYSQL_USER: root
-      MYSQL_PASSWORD: root
-      KAFKA_BOOTSTRAP: localhost:9092
-      REDIS_HOST: localhost
-      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
-      EUREKA_SERVER_URL: http://localhost:8761/eureka/
+  # analytics-service:
+  #   build: ./services/analytics-service
+  #   ports: ["8099:8099"]
+  #   environment:
+  #     SERVER_PORT: 8099
+  #     MYSQL_HOST: localhost
+  #     MYSQL_USER: root
+  #     MYSQL_PASSWORD: root
+  #     KAFKA_BOOTSTRAP: localhost:9092
+  #     REDIS_HOST: localhost
+  #     JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+  #     EUREKA_SERVER_URL: http://localhost:8761/eureka/
 
-  audit-service:
-    build: ./services/audit-service
-    ports: ["9000:9000"]
-    environment:
-      SERVER_PORT: 9000
-      MYSQL_HOST: localhost
-      MYSQL_USER: root
-      MYSQL_PASSWORD: root
-      KAFKA_BOOTSTRAP: localhost:9092
-      REDIS_HOST: localhost
-      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
-      EUREKA_SERVER_URL: http://localhost:8761/eureka/
+  # audit-service:
+  #   build: ./services/audit-service
+  #   ports: ["9000:9000"]
+  #   environment:
+  #     SERVER_PORT: 9000
+  #     MYSQL_HOST: localhost
+  #     MYSQL_USER: root
+  #     MYSQL_PASSWORD: root
+  #     KAFKA_BOOTSTRAP: localhost:9092
+  #     REDIS_HOST: localhost
+  #     JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+  #     EUREKA_SERVER_URL: http://localhost:8761/eureka/
 
-  catalog-service:
-    build: ./services/catalog-service
-    ports: ["8093:8093"]
-    environment:
-      SERVER_PORT: 8093
-      MYSQL_HOST: localhost
-      MYSQL_USER: root
-      MYSQL_PASSWORD: root
-      KAFKA_BOOTSTRAP: localhost:9092
-      REDIS_HOST: localhost
-      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
-      EUREKA_SERVER_URL: http://localhost:8761/eureka/
+  # catalog-service:
+  #   build: ./services/catalog-service
+  #   ports: ["8093:8093"]
+  #   environment:
+  #     SERVER_PORT: 8093
+  #     MYSQL_HOST: localhost
+  #     MYSQL_USER: root
+  #     MYSQL_PASSWORD: root
+  #     KAFKA_BOOTSTRAP: localhost:9092
+  #     REDIS_HOST: localhost
+  #     JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+  #     EUREKA_SERVER_URL: http://localhost:8761/eureka/
 
-  delivery-service:
-    build: ./services/delivery-service
-    ports: ["8098:8098"]
-    environment:
-      SERVER_PORT: 8098
-      MYSQL_HOST: localhost
-      MYSQL_USER: root
-      MYSQL_PASSWORD: root
-      KAFKA_BOOTSTRAP: localhost:9092
-      REDIS_HOST: localhost
-      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
-      EUREKA_SERVER_URL: http://localhost:8761/eureka/
+  # delivery-service:
+  #   build: ./services/delivery-service
+  #   ports: ["8098:8098"]
+  #   environment:
+  #     SERVER_PORT: 8098
+  #     MYSQL_HOST: localhost
+  #     MYSQL_USER: root
+  #     MYSQL_PASSWORD: root
+  #     KAFKA_BOOTSTRAP: localhost:9092
+  #     REDIS_HOST: localhost
+  #     JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+  #     EUREKA_SERVER_URL: http://localhost:8761/eureka/
 
-  inventory-service:
-    build: ./services/inventory-service
-    ports: ["8095:8095"]
-    environment:
-      SERVER_PORT: 8095
-      MYSQL_HOST: localhost
-      MYSQL_USER: root
-      MYSQL_PASSWORD: root
-      KAFKA_BOOTSTRAP: localhost:9092
-      REDIS_HOST: localhost
-      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
-      EUREKA_SERVER_URL: http://localhost:8761/eureka/
+  # inventory-service:
+  #   build: ./services/inventory-service
+  #   ports: ["8095:8095"]
+  #   environment:
+  #     SERVER_PORT: 8095
+  #     MYSQL_HOST: localhost
+  #     MYSQL_USER: root
+  #     MYSQL_PASSWORD: root
+  #     KAFKA_BOOTSTRAP: localhost:9092
+  #     REDIS_HOST: localhost
+  #     JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+  #     EUREKA_SERVER_URL: http://localhost:8761/eureka/
 
-  notification-service:
-    build: ./services/notification-service
-    ports: ["8097:8097"]
-    environment:
-      SERVER_PORT: 8097
-      MYSQL_HOST: localhost
-      MYSQL_USER: root
-      MYSQL_PASSWORD: root
-      KAFKA_BOOTSTRAP: localhost:9092
-      REDIS_HOST: localhost
-      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
-      EUREKA_SERVER_URL: http://localhost:8761/eureka/
+  # notification-service:
+  #   build: ./services/notification-service
+  #   ports: ["8097:8097"]
+  #   environment:
+  #     SERVER_PORT: 8097
+  #     MYSQL_HOST: localhost
+  #     MYSQL_USER: root
+  #     MYSQL_PASSWORD: root
+  #     KAFKA_BOOTSTRAP: localhost:9092
+  #     REDIS_HOST: localhost
+  #     JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+  #     EUREKA_SERVER_URL: http://localhost:8761/eureka/
 
-  order-service:
-    build: ./services/order-service
-    ports: ["8094:8094"]
-    environment:
-      SERVER_PORT: 8094
-      MYSQL_HOST: localhost
-      MYSQL_USER: root
-      MYSQL_PASSWORD: root
-      KAFKA_BOOTSTRAP: localhost:9092
-      REDIS_HOST: localhost
-      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
-      EUREKA_SERVER_URL: http://localhost:8761/eureka/
+  # order-service:
+  #   build: ./services/order-service
+  #   ports: ["8094:8094"]
+  #   environment:
+  #     SERVER_PORT: 8094
+  #     MYSQL_HOST: localhost
+  #     MYSQL_USER: root
+  #     MYSQL_PASSWORD: root
+  #     KAFKA_BOOTSTRAP: localhost:9092
+  #     REDIS_HOST: localhost
+  #     JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+  #     EUREKA_SERVER_URL: http://localhost:8761/eureka/
 
-  payment-service:
-    build: ./services/payment-service
-    ports: ["8096:8096"]
-    environment:
-      SERVER_PORT: 8096
-      MYSQL_HOST: localhost
-      MYSQL_USER: root
-      MYSQL_PASSWORD: root
-      KAFKA_BOOTSTRAP: localhost:9092
-      REDIS_HOST: localhost
-      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
-      EUREKA_SERVER_URL: http://localhost:8761/eureka/
+  # payment-service:
+  #   build: ./services/payment-service
+  #   ports: ["8096:8096"]
+  #   environment:
+  #     SERVER_PORT: 8096
+  #     MYSQL_HOST: localhost
+  #     MYSQL_USER: root
+  #     MYSQL_PASSWORD: root
+  #     KAFKA_BOOTSTRAP: localhost:9092
+  #     REDIS_HOST: localhost
+  #     JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+  #     EUREKA_SERVER_URL: http://localhost:8761/eureka/
 
 
-  user-service:
-    build: ./services/user-service
-    ports: ["8092:8092"]
-    environment:
-      SERVER_PORT: 8092
-      MYSQL_HOST: localhost
-      MYSQL_USER: root
-      MYSQL_PASSWORD: root
-      KAFKA_BOOTSTRAP: localhost:9092
-      REDIS_HOST: localhost
-      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
-      EUREKA_SERVER_URL: http://localhost:8761/eureka/
+  # user-service:
+  #   build: ./services/user-service
+  #   ports: ["8092:8092"]
+  #   environment:
+  #     SERVER_PORT: 8092
+  #     MYSQL_HOST: localhost
+  #     MYSQL_USER: root
+  #     MYSQL_PASSWORD: root
+  #     KAFKA_BOOTSTRAP: localhost:9092
+  #     REDIS_HOST: localhost
+  #     JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+  #     EUREKA_SERVER_URL: http://localhost:8761/eureka/
 
 # Enable services after building jars.
 # auth-service:

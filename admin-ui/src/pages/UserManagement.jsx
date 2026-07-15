@@ -2,7 +2,14 @@ import { useEffect, useState } from "react";
 import AdminLayout from "../components/AdminLayout.jsx";
 import { secureApi } from "../lib/secureApi.js";
 
-const emptyForm = { email: "", name: "", tenantId: "quickcart", password: "", role: "SUPPORT", active: true };
+const emptyForm = {
+  email: "",
+  name: "",
+  tenantId: "quickcart",
+  password: "",
+  role: "SUPPORT",
+  active: true,
+};
 
 function asArray(value) {
   if (Array.isArray(value)) return value;
@@ -93,7 +100,10 @@ export default function UserManagement() {
   async function setUserActive(user) {
     setError("");
     try {
-      await secureApi(`/auth/users/${user.id}/${user.active ? "deactivate" : "activate"}`, { method: "PATCH" });
+      await secureApi(
+        `/auth/users/${user.id}/${user.active ? "deactivate" : "activate"}`,
+        { method: "PATCH" },
+      );
       await loadUsers();
       setStatus(`${user.email} ${user.active ? "disabled" : "activated"}.`);
     } catch (err) {
@@ -121,29 +131,105 @@ export default function UserManagement() {
       <section className="content-grid">
         <form className="panel form-panel" onSubmit={saveUser}>
           <h2>{editingId ? "Update User" : "Create User"}</h2>
-          <label>Email<input required value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} /></label>
-          <label>Name<input required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></label>
-          <label>Tenant<input value={form.tenantId} onChange={(event) => setForm({ ...form, tenantId: event.target.value })} /></label>
-          <label>Password<input required={!editingId} type="password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} /></label>
-          <label>Role<select value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value })}>
-            <option value="ADMIN">ADMIN</option>
-            <option value="STORE_MANAGER">STORE_MANAGER</option>
-            <option value="SUPPORT">SUPPORT</option>
-            <option value="DELIVERY_AGENT">DELIVERY_AGENT</option>
-          </select></label>
-          <label className="inline-check"><input type="checkbox" checked={form.active} onChange={(event) => setForm({ ...form, active: event.target.checked })} /> Active</label>
+          <label>
+            Email
+            <input
+              required
+              value={form.email}
+              onChange={(event) =>
+                setForm({ ...form, email: event.target.value })
+              }
+            />
+          </label>
+          <label>
+            Name
+            <input
+              required
+              value={form.name}
+              onChange={(event) =>
+                setForm({ ...form, name: event.target.value })
+              }
+            />
+          </label>
+          <label>
+            Tenant
+            <input
+              value={form.tenantId}
+              onChange={(event) =>
+                setForm({ ...form, tenantId: event.target.value })
+              }
+            />
+          </label>
+          <label>
+            Password
+            <input
+              required={!editingId}
+              type="password"
+              value={form.password}
+              onChange={(event) =>
+                setForm({ ...form, password: event.target.value })
+              }
+            />
+          </label>
+          <label>
+            Role
+            <select
+              value={form.role}
+              onChange={(event) =>
+                setForm({ ...form, role: event.target.value })
+              }
+            >
+              <option value="ADMIN">ADMIN</option>
+              <option value="STORE_MANAGER">STORE_MANAGER</option>
+              <option value="SUPPORT">SUPPORT</option>
+              <option value="DELIVERY_AGENT">DELIVERY_AGENT</option>
+            </select>
+          </label>
+          <label className="inline-check">
+            <input
+              type="checkbox"
+              checked={form.active}
+              onChange={(event) =>
+                setForm({ ...form, active: event.target.checked })
+              }
+            />{" "}
+            Active
+          </label>
           {error && <div className="error">{error}</div>}
           {status && <div className="service-note">{status}</div>}
           <div className="toolbar-actions">
             <button>{editingId ? "Save user" : "Create user"}</button>
-            <button type="button" className="secondary-button" onClick={clearForm}>Clear</button>
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={clearForm}
+            >
+              Clear
+            </button>
           </div>
         </form>
         <section className="panel table-panel">
-          <div className="panel-heading"><h2>Users</h2><button onClick={loadUsers} disabled={loading}>{loading ? "Loading..." : "Refresh"}</button></div>
-          {loading && <div className="service-note">Loading users from auth-service.</div>}
+          <div className="panel-heading">
+            <h2>Users</h2>
+            <button onClick={loadUsers} disabled={loading}>
+              {loading ? "Loading..." : "Refresh"}
+            </button>
+          </div>
+          {loading && (
+            <div className="service-note">Loading users from auth-service.</div>
+          )}
           <table>
-            <thead><tr><th>Name</th><th>Email</th><th>Tenant</th><th>Roles</th><th>Last Login</th><th>Status</th><th>Actions</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Tenant</th>
+                <th>Roles</th>
+                <th>Last Login</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
             <tbody>
               {asArray(users).map((user) => (
                 <tr key={user.id}>
@@ -151,14 +237,38 @@ export default function UserManagement() {
                   <td>{user.email}</td>
                   <td>{user.tenantId}</td>
                   <td>{user.roles?.join(", ")}</td>
-                  <td>{user.lastLoggedInAt ? new Date(user.lastLoggedInAt).toLocaleString() : "Never"}</td>
+                  <td>
+                    {user.lastLoggedInAt
+                      ? new Date(user.lastLoggedInAt).toLocaleString()
+                      : "Never"}
+                  </td>
                   <td>{user.active ? "Active" : "Disabled"}</td>
-                  <td><div className="row-actions"><button onClick={() => editUser(user)}>Edit</button><button className={user.active ? "danger-button" : "secondary-button"} onClick={() => setUserActive(user)}>{user.active ? "Disable" : "Activate"}</button><button className="danger-button" onClick={() => deleteUser(user)}>Delete</button></div></td>
+                  <td>
+                    <div className="row-actions">
+                      <button onClick={() => editUser(user)}>Edit</button>
+                      <button
+                        className={
+                          user.active ? "danger-button" : "secondary-button"
+                        }
+                        onClick={() => setUserActive(user)}
+                      >
+                        {user.active ? "Disable" : "Activate"}
+                      </button>
+                      <button
+                        className="danger-button"
+                        onClick={() => deleteUser(user)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
-          {!loading && !asArray(users).length && <div className="empty-state">No users loaded yet.</div>}
+          {!loading && !asArray(users).length && (
+            <div className="empty-state">No users loaded yet.</div>
+          )}
         </section>
       </section>
     </AdminLayout>

@@ -1,0 +1,167 @@
+services:  
+
+## exposing the gateway service on port 8090 to access the APIs from outside the docker network, rest all are within the same network and can be accessed using the service name as hostname, e.g. mysql, redis, kafka, etc.
+  gateway-service:
+    build: ./services/gateway-service
+    networks:
+      - quickcart-network
+    ports:
+      - 8090:8090
+    environment:
+      SERVER_PORT: 8090
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      KAFKA_BOOTSTRAP: kafka:9092
+      REDIS_HOST: redis
+      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+      PAYLOAD_ENCRYPTION_KEY: quickcart-enterprise-payload-encryption-key-v1-2026
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+
+
+  auth-service:
+    build: ./services/auth-service
+    networks:
+      - quickcart-network
+    environment:
+      SERVER_PORT: 8091
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      KAFKA_BOOTSTRAP: kafka:9092
+      REDIS_HOST: redis
+      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+      JWT_ACCESS_TOKEN_MINUTES: 15
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+
+
+  analytics-service:
+    build: ./services/analytics-service
+    networks:
+      - quickcart-network
+    environment:
+      SERVER_PORT: 8099
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      KAFKA_BOOTSTRAP: kafka:9092
+      REDIS_HOST: redis
+      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+
+  audit-service:
+    build: ./services/audit-service
+    networks:
+      - quickcart-network
+    environment:
+      SERVER_PORT: 9000
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      KAFKA_BOOTSTRAP: kafka:9092
+      REDIS_HOST: redis
+      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+
+  catalog-service:
+    build: ./services/catalog-service
+    networks:
+      - quickcart-network
+    environment:
+      SERVER_PORT: 8093
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      KAFKA_BOOTSTRAP: kafka:9092
+      REDIS_HOST: redis
+      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+
+  delivery-service:
+    build: ./services/delivery-service
+    networks:
+      - quickcart-network
+    environment:
+      SERVER_PORT: 8098
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      KAFKA_BOOTSTRAP: kafka:9092
+      REDIS_HOST: redis
+      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+
+  inventory-service:
+    build: ./services/inventory-service
+    networks:
+      - quickcart-network
+    environment:
+      SERVER_PORT: 8095
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      KAFKA_BOOTSTRAP: kafka:9092
+      REDIS_HOST: redis
+      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+
+  notification-service:
+    build: ./services/notification-service
+    networks:
+      - quickcart-network
+    environment:
+      SERVER_PORT: 8097
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      KAFKA_BOOTSTRAP: kafka:9092
+      REDIS_HOST: redis
+      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+
+  order-service:
+    build: ./services/order-service
+    networks:
+      - quickcart-network
+    environment:
+      SERVER_PORT: 8094
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      KAFKA_BOOTSTRAP: kafka:9092
+      REDIS_HOST: redis
+      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+
+  payment-service:
+    build: ./services/payment-service
+    networks:
+      - quickcart-network
+    environment:
+      SERVER_PORT: 8096
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      KAFKA_BOOTSTRAP: kafka:9092
+      REDIS_HOST: redis
+      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+
+
+  user-service:
+    build: ./services/user-service
+    networks:
+      - quickcart-network
+    environment:
+      SERVER_PORT: 8092
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      KAFKA_BOOTSTRAP: kafka:9092
+      REDIS_HOST: redis
+      JWT_SECRET: quickcart-enterprise-jwt-signing-key-v1-2026
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+
+networks:
+  quickcart-network:
+    external: true

@@ -1,0 +1,54 @@
+
+services:
+  
+  eureka-server:
+    build: ./services/eureka-server
+    networks:
+      - quickcart-network
+    ports: 
+      - 8761:8761 # allows to check the eureka server dashboard on localhost:8761
+    environment:
+      SERVER_PORT: 8761
+    
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    networks:
+      - quickcart-network
+    volumes: ["mysql-data:/var/lib/mysql"]
+  redis:
+    image: redis:7
+    networks:
+      - quickcart-network
+    volumes: ["redis-data:/data"]
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+    networks:
+      - quickcart-network
+    volumes: ["zookeeper-data:/var/lib/zookeeper/data"]
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    depends_on: [zookeeper]
+    networks:
+      - quickcart-network
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    volumes: ["kafka-data:/var/lib/kafka/data"]
+
+
+volumes:
+  mysql-data:
+  redis-data:
+  zookeeper-data:
+  kafka-data:
+
+# exteral : true only if we have created the network manually using docker network create quickcart-network, first time running is an problem
+networks:
+  quickcart-network:
+    external: true  

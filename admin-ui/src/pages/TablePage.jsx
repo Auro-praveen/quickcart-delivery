@@ -11,7 +11,16 @@ function asArray(value) {
   return [];
 }
 
-export default function TablePage({ title, eyebrow, columns, rows = [], actionLabel, endpoint, mapRows, rowActions }) {
+export default function TablePage({
+  title,
+  eyebrow,
+  columns,
+  rows = [],
+  actionLabel,
+  endpoint,
+  mapRows,
+  rowActions,
+}) {
   const [liveRows, setLiveRows] = useState(asArray(rows));
   const [loading, setLoading] = useState(Boolean(endpoint));
   const [error, setError] = useState("");
@@ -52,7 +61,15 @@ export default function TablePage({ title, eyebrow, columns, rows = [], actionLa
         <div className="panel-heading">
           <h2>{title}</h2>
           <div className="toolbar-actions">
-            {endpoint && <button className="icon-action" onClick={loadRows} disabled={loading}><RefreshCw size={16} /></button>}
+            {endpoint && (
+              <button
+                className="icon-action"
+                onClick={loadRows}
+                disabled={loading}
+              >
+                <RefreshCw size={16} />
+              </button>
+            )}
             {actionLabel && <button>{actionLabel}</button>}
           </div>
         </div>
@@ -61,20 +78,32 @@ export default function TablePage({ title, eyebrow, columns, rows = [], actionLa
         <table>
           <thead>
             <tr>
-              {columns.map((column) => <th key={column}>{column}</th>)}
+              {columns.map((column) => (
+                <th key={column}>{column}</th>
+              ))}
               {rowActions && <th>Actions</th>}
             </tr>
           </thead>
           <tbody>
             {asArray(liveRows).map((row, index) => (
               <tr key={index}>
-                {Object.values(row).map((value, cell) => <td key={cell}>{value}</td>)}
-                {rowActions && <td><div className="row-actions">{rowActions(row, loadRows, setError)}</div></td>}
+                {Object.values(row).map((value, cell) => (
+                  <td key={cell}>{value}</td>
+                ))}
+                {rowActions && (
+                  <td>
+                    <div className="row-actions">
+                      {rowActions(row, loadRows, setError)}
+                    </div>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
         </table>
-        {!loading && !asArray(liveRows).length && <div className="empty-state">No records available.</div>}
+        {!loading && !asArray(liveRows).length && (
+          <div className="empty-state">No records available.</div>
+        )}
       </section>
     </AdminLayout>
   );
