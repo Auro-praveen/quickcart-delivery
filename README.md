@@ -91,3 +91,9 @@ quickcart-enterprise/
 ├── docker-compose.yml
 └── Jenkinsfile
 ```
+
+## open feign implementation
+- common-model is simple maven project for shared library which consists only the models ie, DTOs
+- common-client which is the open feign interface which talks to the called api, using service name, after the service registry
+- common-client actually has the open-feign dependencies so the services that implement common-client does'nt need to have the open-feign seperate dependency injection
+  
